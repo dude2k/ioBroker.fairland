@@ -162,6 +162,10 @@ published package.
 
 ## Changelog
 
+### **WORK IN PROGRESS**
+
+- State objects are only written when their definition changes instead of on every poll. The repeated object writes made history adapters (e.g. sql) log every poll although "log changes only" was set.
+
 ### 0.2.16
 
 - Translated the new admin configuration help texts for repository checks.

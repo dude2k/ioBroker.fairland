@@ -82,6 +82,7 @@ class FairlandAdapter extends utils.Adapter {
     private readonly pendingWrites = new Map<string, PendingWrite>();
     private readonly writableStates = new Map<string, WritableStateMapping>();
     private readonly ensuredObjects = new Set<string>();
+    private readonly ensuredStateDefinitions = new Map<string, string>();
     private readonly deviceObjectIds = new Map<string, string>();
     private isUnloading = false;
     private isPolling = false;
@@ -959,6 +960,13 @@ class FairlandAdapter extends utils.Adapter {
         common: ioBroker.StateCommon,
         native: Record<string, unknown> = {},
     ): Promise<void> {
+        // Called on every poll: only write the object when its definition changed. Every object write
+        // triggers an object change event, which e.g. makes history adapters forget the last logged value.
+        const definition = JSON.stringify({ common, native });
+        if (this.ensuredStateDefinitions.get(stateId) === definition) {
+            return;
+        }
+
         await this.ensureParentChannels(stateId);
 
         await this.extendObjectAsync(stateId, {
@@ -967,6 +975,7 @@ class FairlandAdapter extends utils.Adapter {
             native,
         });
         this.ensuredObjects.add(stateId);
+        this.ensuredStateDefinitions.set(stateId, definition);
     }
 
     private async ensureParentChannels(stateId: string): Promise<void> {
