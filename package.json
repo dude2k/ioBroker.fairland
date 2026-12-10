@@ -1,6 +1,6 @@
 {
   "name": "iobroker.fairland",
-  "version": "0.2.16",
+  "version": "0.2.17",
   "description": "ioBroker adapter for Fairland iGarden pool heat pumps and pool pumps",
   "keywords": [
     "ioBroker",
@@ -11,7 +11,7 @@
     "pump",
     "madimack"
   ],
-  "author": "dude2k <gh@mr-mailer.de>",
+  "author": "dude2k <7114997+dude2k@users.noreply.github.com>",
   "license": "MIT",
   "homepage": "https://github.com/dude2k/ioBroker.fairland",
   "repository": {

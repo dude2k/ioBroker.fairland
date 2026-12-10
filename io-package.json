@@ -1,7 +1,7 @@
 {
   "common": {
     "name": "fairland",
-    "version": "0.2.16",
+    "version": "0.2.17",
     "titleLang": {
       "en": "Fairland (iGarden)",
       "de": "Fairland (iGarden)",
@@ -29,7 +29,7 @@
       "zh-cn": "控制并监控 Fairland iGarden 泳池热泵和泳池泵。"
     },
     "authors": [
-      "dude2k <gh@mr-mailer.de>"
+      "dude2k <7114997+dude2k@users.noreply.github.com>"
     ],
     "keywords": [
       "fairland",
@@ -54,6 +54,19 @@
     "icon": "fairland.png",
     "extIcon": "https://raw.githubusercontent.com/dude2k/ioBroker.fairland/main/admin/fairland.png",
     "news": {
+      "0.2.17": {
+        "en": "Polling now updates state objects only when their definitions change, preventing duplicate history entries for unchanged values.",
+        "de": "Bei der Abfrage werden Datenpunktobjekte nur aktualisiert, wenn sich ihre Definition ändert. Das verhindert doppelte Historieneinträge bei unveränderten Werten.",
+        "ru": "При опросе объекты точек данных обновляются только при изменении их описания. Это предотвращает повторные записи в истории, когда значение остаётся прежним.",
+        "pt": "A consulta só atualiza os objetos dos pontos de dados quando a sua definição muda. Isso evita entradas duplicadas no histórico para valores inalterados.",
+        "nl": "Bij het uitlezen worden datapunten alleen als object bijgewerkt wanneer hun definitie verandert. Zo komen ongewijzigde waarden niet dubbel in de historie terecht.",
+        "fr": "Lors de l’interrogation, les objets des points de données ne sont mis à jour que si leur définition change. Les valeurs inchangées ne créent plus de doublons dans l’historique.",
+        "it": "Durante il polling gli oggetti dei punti dati vengono aggiornati solo se cambia la loro definizione. Si evitano così registrazioni duplicate nello storico per i valori invariati.",
+        "es": "Durante el sondeo, los objetos de los puntos de datos solo se actualizan si cambia su definición. Esto evita entradas duplicadas en el historial cuando el valor sigue igual.",
+        "pl": "Podczas odpytywania obiekty punktów danych są aktualizowane tylko po zmianie ich definicji. Zapobiega to powielaniu wpisów w historii, gdy wartość się nie zmienia.",
+        "uk": "Під час опитування об’єкти точок даних оновлюються лише в разі зміни їхнього опису. Це запобігає повторним записам в історії, коли значення залишається тим самим.",
+        "zh-cn": "轮询时仅在数据点定义发生变化时更新其对象，避免在数值未变化时重复写入历史记录。"
+      },
       "0.2.16": {
         "en": "Translate the new admin configuration help texts for repository checks.",
         "de": "Uebersetzt die neuen Admin-Konfigurationshilfen fuer Repository-Pruefungen.",
@@ -131,19 +144,6 @@
         "pl": "Ulepsza strukture obiektow, odpytywanie, limity skanowania, ponowne uzycie regionu i linki README.",
         "uk": "Polipsheno strukturu obiektiv, opytuvannia, mezhi skanuvannia, povtorne vykorystannia rehionu ta posylannia README.",
         "zh-cn": "改进对象结构、轮询、扫描限制、区域复用和 README 链接。"
-      },
-      "0.2.10": {
-        "en": "Remove unpublished 0.2.8 news and add an ioBroker deploy action marker for repository checks.",
-        "de": "Entfernt unveroeffentlichte 0.2.8-News und ergaenzt einen ioBroker-Deploy-Action-Marker fuer Repository-Pruefungen.",
-        "ru": "Удалена новость о неопубликованной версии 0.2.8 и добавлен маркер ioBroker deploy action для проверок репозитория.",
-        "pt": "Remove as noticias da versao 0.2.8 nao publicada e adiciona um marcador da acao de deploy ioBroker para verificacoes do repositorio.",
-        "nl": "Verwijdert nieuws voor de niet-gepubliceerde versie 0.2.8 en voegt een ioBroker deploy-actionmarkering toe voor repositorycontroles.",
-        "fr": "Supprime l actualite de la version 0.2.8 non publiee et ajoute un marqueur d action de deploiement ioBroker pour les controles du depot.",
-        "it": "Rimuove le notizie della versione 0.2.8 non pubblicata e aggiunge un marcatore dell azione di deploy ioBroker per i controlli del repository.",
-        "es": "Elimina las noticias de la version 0.2.8 no publicada y agrega un marcador de accion de despliegue ioBroker para las comprobaciones del repositorio.",
-        "pl": "Usuwa wiadomosc o nieopublikowanej wersji 0.2.8 i dodaje znacznik akcji wdrazania ioBroker dla kontroli repozytorium.",
-        "uk": "Вилучено новину про неопубліковану версію 0.2.8 і додано маркер ioBroker deploy action для перевірок репозиторію.",
-        "zh-cn": "移除未发布的 0.2.8 新闻，并添加用于仓库检查的 ioBroker 部署操作标记。"
       }
     },
     "dependencies": [
