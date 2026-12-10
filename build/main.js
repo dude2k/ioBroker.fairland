@@ -65,6 +65,7 @@ class FairlandAdapter extends utils.Adapter {
     pendingWrites = new Map();
     writableStates = new Map();
     ensuredObjects = new Set();
+    ensuredStateDefinitions = new Map();
     deviceObjectIds = new Map();
     isUnloading = false;
     isPolling = false;
@@ -813,6 +814,12 @@ class FairlandAdapter extends utils.Adapter {
         }
     }
     async ensureState(stateId, common, native = {}) {
+        // Called on every poll: only write the object when its definition changed. Every object write
+        // triggers an object change event, which e.g. makes history adapters forget the last logged value.
+        const definition = JSON.stringify({ common, native });
+        if (this.ensuredStateDefinitions.get(stateId) === definition) {
+            return;
+        }
         await this.ensureParentChannels(stateId);
         await this.extendObjectAsync(stateId, {
             type: 'state',
@@ -820,6 +827,7 @@ class FairlandAdapter extends utils.Adapter {
             native,
         });
         this.ensuredObjects.add(stateId);
+        this.ensuredStateDefinitions.set(stateId, definition);
     }
     async ensureParentChannels(stateId) {
         const parts = stateId.split('.');
