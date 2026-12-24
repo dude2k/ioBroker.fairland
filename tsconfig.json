@@ -4,6 +4,7 @@
     "target": "ES2022",
     "module": "CommonJS",
     "moduleResolution": "Node",
+    "resolveJsonModule": true,
     "ignoreDeprecations": "6.0",
     "rootDir": "src",
     "outDir": "build",

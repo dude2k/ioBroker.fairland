@@ -1,6 +1,8 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.FairlandApiClient = exports.FairlandApiClientAuthenticationError = exports.FairlandApiClientCommunicationError = exports.FairlandApiClientError = exports.API_REGIONS = void 0;
+const semver_1 = require("semver");
+const package_json_1 = require("../package.json");
 exports.API_REGIONS = {
     eu: 'https://api-eu.fairlandiot.com',
     us: 'https://api-us.fairlandiot.com',
@@ -148,6 +150,10 @@ class FairlandApiClient {
         }
     }
     async fetchJson(url, init) {
+        // An existing installation can switch runtimes. Catching a parse error cannot prevent CVE-2026-143945.
+        if (!(0, semver_1.satisfies)(process.versions.node, package_json_1.engines.node)) {
+            throw new FairlandApiClientError(`Unsupported Node.js ${process.versions.node}. Fairland requires Node.js ${package_json_1.engines.node} (CVE-2026-143945).`);
+        }
         const signal = AbortSignal.timeout(this.timeoutMs);
         try {
             const response = await fetch(url, {

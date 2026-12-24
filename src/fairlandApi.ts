@@ -1,3 +1,6 @@
+import { satisfies } from 'semver';
+
+import { engines } from '../package.json';
 import type { ApiRegion, FairlandCourtyard, FairlandDataPoint, FairlandDevice } from './types';
 
 export const API_REGIONS: Record<ApiRegion, string> = {
@@ -191,6 +194,13 @@ export class FairlandApiClient {
     }
 
     private async fetchJson<T>(url: string, init: RequestInit): Promise<ApiResponse<T>> {
+        // An existing installation can switch runtimes. Catching a parse error cannot prevent CVE-2026-143945.
+        if (!satisfies(process.versions.node, engines.node)) {
+            throw new FairlandApiClientError(
+                `Unsupported Node.js ${process.versions.node}. Fairland requires Node.js ${engines.node} (CVE-2026-143945).`,
+            );
+        }
+
         const signal = AbortSignal.timeout(this.timeoutMs);
 
         try {

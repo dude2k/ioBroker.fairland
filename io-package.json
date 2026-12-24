@@ -1,7 +1,7 @@
 {
   "common": {
     "name": "fairland",
-    "version": "0.2.17",
+    "version": "0.2.18",
     "titleLang": {
       "en": "Fairland (iGarden)",
       "de": "Fairland (iGarden)",
@@ -54,6 +54,19 @@
     "icon": "fairland.png",
     "extIcon": "https://raw.githubusercontent.com/dude2k/ioBroker.fairland/main/admin/fairland.png",
     "news": {
+      "0.2.18": {
+        "en": "Security update for CVE-2026-143945. If you use Node.js 26, upgrade to 26.15.1 or later and restart ioBroker.",
+        "de": "Sicherheitsupdate für CVE-2026-143945. Bei Node.js 26 bitte auf mindestens 26.15.1 aktualisieren und ioBroker neu starten.",
+        "ru": "Обновление безопасности для CVE-2026-143945. Если вы используете Node.js 26, обновите его до версии 26.15.1 или выше и перезапустите ioBroker.",
+        "pt": "Atualização de segurança para CVE-2026-143945. Se utilizar Node.js 26, atualize para a versão 26.15.1 ou posterior e reinicie o ioBroker.",
+        "nl": "Beveiligingsupdate voor CVE-2026-143945. Gebruikt u Node.js 26? Werk dan bij naar 26.15.1 of hoger en start ioBroker opnieuw.",
+        "fr": "Mise à jour de sécurité pour CVE-2026-143945. Si vous utilisez Node.js 26, passez à la version 26.15.1 ou ultérieure et redémarrez ioBroker.",
+        "it": "Aggiornamento di sicurezza per CVE-2026-143945. Se usi Node.js 26, aggiorna alla versione 26.15.1 o successiva e riavvia ioBroker.",
+        "es": "Actualización de seguridad para CVE-2026-143945. Si usa Node.js 26, actualice a la versión 26.15.1 o posterior y reinicie ioBroker.",
+        "pl": "Aktualizacja zabezpieczeń dla CVE-2026-143945. Jeśli używasz Node.js 26, zaktualizuj go do wersji 26.15.1 lub nowszej i uruchom ponownie ioBroker.",
+        "uk": "Оновлення безпеки для CVE-2026-143945. Якщо ви використовуєте Node.js 26, оновіть його до версії 26.15.1 або новішої та перезапустіть ioBroker.",
+        "zh-cn": "针对 CVE-2026-143945 的安全更新。若使用 Node.js 26，请升级至 26.15.1 或更高版本并重启 ioBroker。"
+      },
       "0.2.17": {
         "en": "Polling now updates state objects only when their definitions change, preventing duplicate history entries for unchanged values.",
         "de": "Bei der Abfrage werden Datenpunktobjekte nur aktualisiert, wenn sich ihre Definition ändert. Das verhindert doppelte Historieneinträge bei unveränderten Werten.",
@@ -131,19 +144,6 @@
         "pl": "Przywraca wymagane domyslne kraje logowania iGarden i poprawia bledy wykrywania regionu.",
         "uk": "Vidnovleno potribni krainovi defaulty dlia vhodu iGarden ta pokrashcheno povidomlennia pro pomylky vyznachennia rehionu.",
         "zh-cn": "恢复 iGarden 登录所需的国家默认值，并改进区域检测错误报告。"
-      },
-      "0.2.11": {
-        "en": "Improve object structure, polling, scan limits, region reuse, and README links.",
-        "de": "Verbessert Objektstruktur, Polling, Scan-Grenzen, Regionswiederverwendung und README-Links.",
-        "ru": "Uluchshena struktura obektov, polling, granitsy skanirovaniya, povtornoe ispolzovanie regiona i ssylki README.",
-        "pt": "Melhora a estrutura de objetos, polling, limites de varredura, reutilizacao da regiao e links do README.",
-        "nl": "Verbetert objectstructuur, polling, scanlimieten, hergebruik van regio en README-links.",
-        "fr": "Ameliore la structure des objets, le polling, les limites de scan, la reutilisation de region et les liens README.",
-        "it": "Migliora struttura oggetti, polling, limiti di scansione, riuso della regione e link README.",
-        "es": "Mejora la estructura de objetos, el sondeo, los limites de escaneo, la reutilizacion de region y los enlaces README.",
-        "pl": "Ulepsza strukture obiektow, odpytywanie, limity skanowania, ponowne uzycie regionu i linki README.",
-        "uk": "Polipsheno strukturu obiektiv, opytuvannia, mezhi skanuvannia, povtorne vykorystannia rehionu ta posylannia README.",
-        "zh-cn": "改进对象结构、轮询、扫描限制、区域复用和 README 链接。"
       }
     },
     "dependencies": [

@@ -31,7 +31,8 @@ jobs:
 
     strategy:
       matrix:
-        node-version: [22.x, 24.x, 26.x]
+        # setup-node also applies this range to the runner's tool cache (CVE-2026-143945).
+        node-version: [22.x, 24.x, "^26.15.1"]
         os: [ubuntu-latest, windows-latest, macos-latest]
 
     steps:
