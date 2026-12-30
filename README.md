@@ -332,7 +332,7 @@ Older changelog entries may be moved to [CHANGELOG_OLD.md](CHANGELOG_OLD.md).
 
 MIT.
 
-Copyright (c) 2026 dude2k <7114997+dude2k@users.noreply.github.com>.
+Copyright (c) 2026-2027 dude2k <7114997+dude2k@users.noreply.github.com>.
 
 See [LICENSE](LICENSE) for details and [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)
 for the license and attribution of portions derived from ha-fairland by @siedi.
